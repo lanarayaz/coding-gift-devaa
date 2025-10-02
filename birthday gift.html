@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Gift</title>
+    <link rel="stylesheet" href="styless.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* GAYA BARU UNTUK TOMBOL NEXT PAGE (global-next-page-btn) */
+        #global-next-page-btn {
+            position: fixed;
+            bottom: 20px; /* Lebih dekat ke bawah */
+            right: 20px; /* Lebih dekat ke kanan */
+            width: 55px; /* Lebar kecil */
+            height: 55px; /* Tinggi kecil */
+            padding: 0; 
+            background-color: #ff0077; /* Warna cerah/pink */
+            color: white;
+            border: 3px solid #fff; /* Border putih untuk kontras */
+            border-radius: 50%; /* Membuat tombol menjadi bulat */
+            font-size: 1.5em; /* Ukuran ikon panah */
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 0, 119, 0.6);
+            z-index: 200;
+            transition: all 0.3s ease;
+            
+            /* Memastikan konten (ikon) berada di tengah */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #global-next-page-btn:hover {
+            background-color: #e6006c;
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 6px 20px rgba(255, 0, 119, 0.8);
+        }
+
+        /* Opsi: Menyembunyikan tombol saat loading screen aktif */
+        #loading-screen.active ~ #global-next-page-btn {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="gameboy-container">
+        <div id="loading-screen" class="screen active">
+            <div class="gameboy-screen">
+                <div class="screen-content">
+                    <h1 class="title">BIRTHDAY GIFT</h1>
+                    <div class="loading-text">&gt; INITIALIZING..._</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                        <div class="progress-text">38%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="main-screen" class="screen">
+            <div class="gameboy-body">
+                <div class="gameboy-header">
+                    <div class="power-indicator">
+                        <span class="power-dot"></span>
+                        <span class="power-text">POWER</span>
+                    </div>
+                    <div class="brand-text"></div>
+                </div>
+                
+                <div class="gameboy-screen">
+                    <div class="screen-content">
+                        <h1 class="birthday-title">HALOOO</h1>
+                        <div class="start-text">Kamu Bisa Cobain Semua Yang Ada</div>
+                        <div class="screen-info">
+                            <span class="dot-matrix">LETSGOOOO!!!</span>
+                            <span class="battery">
+                                <span class="battery-dot"></span>
+                                BATTERY
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-buttons">
+                    <button class="menu-btn message-btn" data-page="message">MESSAGE</button>
+                    <button class="menu-btn gallery-btn" data-page="gallery">PHOTO</button>
+                    <button class="menu-btn music-btn" data-page="music">MUSIC</button>
+                    <button class="menu-btn tetris-btn" data-page="tetris">TETRIS</button>
+                </div>
+
+                <div class="controls">
+                    <div class="dpad">
+                        <div class="dpad-center">
+                            <div class="dpad-up">↑</div>
+                            <div class="dpad-left">←</div>
+                            <div class="dpad-right">→</div>
+                            <div class="dpad-down">↓</div>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="action-btn b-btn">B</button>
+                        <button class="action-btn a-btn">A</button>
+                    </div>
+                </div>
+
+                <div class="bottom-controls">
+                    <button class="control-btn select-btn">SELECT</button>
+                    <button class="control-btn start-btn">START</button>
+                </div>
+
+                <div class="speaker-grille"></div>
+            </div>
+        </div>
+
+        <div id="message-screen" class="screen">
+            <div class="page-container">
+                <div class="page-screen">
+                        </div>
+                <div class="page-controls">
+                    <button class="page-btn back-btn" data-page="main">KEMBALI</button>
+                    <button class="page-btn continue-btn">SELANJUTNYA</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="gallery-screen" class="screen">
+            <div class="page-container">
+                <div class="page-screen">
+                    <div class="page-header">PHOTO</div>
+                    <div class="gallery-content">
+                        </div>
+                </div>
+                <div class="page-controls">
+                    <button class="page-btn back-btn" data-page="main">KEMBALI</button>
+                    <button class="page-btn continue-btn">SELANJUTNYA</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="music-screen" class="screen">
+            <div class="page-container">
+                <div class="page-screen">
+                    <div class="page-header">Music Player</div>
+                    <div class="music-content">
+                        </div>
+                </div>
+                <div class="page-controls">
+                    <button class="page-btn back-btn" data-page="main">KEMBALI</button>
+                    <button class="page-btn continue-btn">SELANJUTNYA</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="tetris-screen" class="screen">
+            <div class="page-container">
+                <div class="page-screen">
+                    <div class="tetris-header">
+                        <div class="tetris-title">Tetris</div>
+                        <div class="tetris-stats">
+                            <div class="stat">Score: <span id="score">0</span></div>
+                            <div class="stat">Level: <span id="level">1</span></div>
+                            <div class="stat">Lines: <span id="lines">0</span></div>
+                        </div>
+                    </div>
+                    <div class="tetris-game">
+                        <canvas id="tetris-canvas" width="300" height="400"></canvas>
+                    </div>
+                    <div class="tetris-controls">
+                        <button class="tetris-btn" id="left-btn">◀</button>
+                        <button class="tetris-btn" id="rotate-btn">ROTATE</button>
+                        <button class="tetris-btn" id="right-btn">▶</button>
+                    </div>
+                </div>
+                <div class="page-controls">
+                    <button class="page-btn back-btn" data-page="main">KEMBALI</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-over-modal" class="modal">
+            <div class="modal-content">
+                <div class="game-over-text">GAME OVER</div>
+                <button class="modal-btn" id="confirm-btn">CONFIRM</button>
+            </div>
+        </div>
+
+        <div id="final-message-modal" class="modal">
+            <div class="modal-content">
+                <div class="final-message-title">INGET YA!</div>
+                <div class="final-message-text">
+                    <p>walaupun kamu kalah,</p>
+                    <p>berarti emang ga jago</p>
+                    <p>dasar pemain amatir, HAHAHAHAHAH</p>
+                    <p>^_^</p>
+                    <p class="love-text">DADAHHHH&lt;3</p>
+                </div>
+                <button class="modal-btn" id="ok-btn">OK</button>
+            </div>
+        </div>
+    </div>
+    
+    <button id="global-next-page-btn" onclick="window.location.href='amplop.html'" title="Next Page">
+        <i class="fas fa-arrow-right"></i>
+    </button>
+
+    <script src="scriptt.js"></script>
+</body>
+</html>

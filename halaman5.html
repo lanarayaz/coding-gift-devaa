@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gift love ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    /* Tambahkan CSS untuk tombol Next Page di sini (atau di styles.css Anda) */
+    #nextPageBtn {
+        position: fixed; /* Membuat tombol mengambang di atas semua konten */
+        bottom: 20px;
+        right: 20px;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background-color: #ff3864; /* Warna merah muda/merah untuk cinta */
+        color: white;
+        border: 3px solid #f99;
+        font-size: 1.5em;
+        cursor: pointer;
+        box-shadow: 0 4px 20px rgba(255, 56, 100, 0.6);
+        z-index: 10000; /* Pastikan tombol selalu di depan */
+        transition: all 0.3s ease;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0.9;
+    }
+
+    #nextPageBtn:hover {
+        background-color: #e6004c;
+        transform: scale(1.1);
+        opacity: 1;
+        box-shadow: 0 6px 25px rgba(255, 56, 100, 0.9);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="heartCanvas"></canvas>
+
+  <div class="ui-container">
+    <div class="controls">
+      <button class="control-btn active" id="colorBtn">Color Mode</button>
+      <button class="control-btn" id="speedBtn">⚡ Speed</button>
+      <button class="control-btn" id="sizeBtn">📏 Size</button>
+      <button class="control-btn" id="pauseBtn">⏸️ Pause</button>
+      <button class="control-btn" id="resetBtn">🔄 Reset</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div>Particles: <span id="particleCount">0</span></div>
+    <div>FPS: <span id="fps">60</span></div>
+    <div>Mode: <span id="currentMode">Colorful</span></div>
+  </div>
+
+  <button id="nextPageBtn" onclick="window.location.href=' birthday gift.html'" title="Go to Next Page">
+      <i class="fas fa-arrow-right"></i>
+  </button>
+  
+  <script src="script.js">
+    
+  </script>
+</body>
+</html>
